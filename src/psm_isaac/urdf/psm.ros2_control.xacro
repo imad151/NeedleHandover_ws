@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<robot name="dvrk_psm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Bring in base and tool -->
+  <xacro:include filename="/home/imad/NeedleHandover_ws/src/dvrk/dvrk_model/urdf/Classic/psm_base.urdf.xacro"/>
+  <xacro:include filename="/home/imad/NeedleHandover_ws/src/dvrk/dvrk_model/urdf/Classic/psm_tool.urdf.xacro"/>
+
+  <!-- Bring in ros2_control macro -->
+  <xacro:include filename="/home/imad/NeedleHandover_ws/src/dvrk/dvrk_model/ros2/ros2_control/psm_base.ros2_control.xacro"/>
+
+  <link name="world"/>
+  <xacro:psm_base
+      prefix="PSM1_"
+      parent_link="world"
+      xyz="-0.25 0.0 0.5" rpy="0.0 0.0 ${PI}"/>
+  <xacro:psm_tool tool_name="sca" prefix="PSM1_"/>
+
+  <!-- Attach ros2_control to this PSM -->
+  <xacro:psm_base_ros2_control name="PSM1"/>
+
+</robot>
